@@ -1,0 +1,4 @@
+Django==5.2.18
+Pillow==13.0.0
+django-braces==1.17.0
+django-embed-video==1.4.10

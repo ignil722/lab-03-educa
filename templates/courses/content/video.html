@@ -1,0 +1,3 @@
+{% load embed_video_tags %}
+{% if embeddable %}{% video item.url "small" %}{% endif %}
+<p><a href="{{ item.url }}" rel="noopener noreferrer">Открыть видео на сайте источника</a></p>

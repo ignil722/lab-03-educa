@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Educa · ЛР 3 (8003)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/manage.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "runserver",
+        "127.0.0.1:8003",
+        "--noreload"
+      ],
+      "cwd": "${workspaceFolder}",
+      "django": true,
+      "console": "internalConsole"
+    }
+  ]
+}

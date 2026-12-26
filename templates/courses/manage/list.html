@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Мои курсы · Educa{% endblock %}
+{% block content %}<h1>Мои курсы</h1><p class="muted">Управляйте собственными учебными курсами.</p>
+{% if perms.courses.add_course %}<p><a class="button" href="{% url 'course_create' %}">Создать курс</a></p>{% endif %}
+{% for course in object_list %}<article class="panel">
+<span class="badge">{{ course.subject }}</span><h2>{{ course.title }}</h2><p>{{ course.overview|truncatewords:22 }}</p>
+<div class="actions">{% if perms.courses.change_course %}<a href="{% url 'course_edit' course.pk %}">Редактировать курс</a>
+<a href="{% url 'course_module_update' course.pk %}">Редактировать модули</a>{% endif %}
+{% with first=course.modules.first %}{% if first %}<a href="{% url 'module_content_list' first.pk %}">Управлять материалами</a>{% endif %}{% endwith %}
+{% if perms.courses.delete_course %}<a href="{% url 'course_delete' course.pk %}">Удалить</a>{% endif %}</div>
+</article>{% empty %}<p>У вас пока нет курсов.</p>{% endfor %}{% endblock %}

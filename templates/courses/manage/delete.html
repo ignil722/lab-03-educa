@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}
+<h1>Удаление курса</h1><section class="panel form-width"><p>Удалить курс «{{ object.title }}»?</p>
+<form method="post">{% csrf_token %}<div class="actions"><button class="danger">Удалить курс</button><a href="{% url 'manage_course_list' %}">Отмена</a></div></form></section>{% endblock %}

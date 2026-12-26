@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load cache course_tags %}
+{% block title %}{{ course.title }} · Educa{% endblock %}
+{% block content %}<h1>{{ course.title }}</h1>
+<div class="split"><aside class="panel"><h2>Программа курса</h2><ol class="side-list">
+{% for entry in modules %}<li{% if entry == module %} class="selected"{% endif %}>{{ forloop.counter }}. <a href="{% url 'student_course_detail_module' course.pk entry.pk %}">{{ entry.title }}</a></li>
+{% empty %}<li>Модулей пока нет.</li>{% endfor %}</ol></aside>
+<section class="panel">{% if module %}<h2>{{ module.title }}</h2><p>{{ module.description }}</p>
+{% cache 600 module_contents module.pk %}{% with contents=module.contents.all %}
+{% for content in contents %}{% with item=content.item %}{% if item %}
+<article class="panel"><h3>{{ item.title }}</h3>{% render_item item content %}</article>
+{% endif %}{% endwith %}{% empty %}<p>В модуле пока нет материалов.</p>{% endfor %}
+{% endwith %}{% endcache %}{% else %}<p>В этом курсе ещё нет учебных модулей.</p>{% endif %}</section></div>{% endblock %}

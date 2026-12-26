@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load static course_tags %}
+{% block content %}<h1>{{ course.title }}</h1><p><a href="{% url 'manage_course_list' %}">Все мои курсы</a></p>
+<div class="split"><aside class="panel"><h2>Модули курса</h2><ol class="side-list sortable" data-order-url="{% url 'module_order' %}">
+{% for entry in course.modules.all %}<li draggable="true" data-id="{{ entry.pk }}"{% if entry == module %} class="selected"{% endif %}>
+<span data-position>{{ entry.order|add:1 }}</span>. <a href="{% url 'module_content_list' entry.pk %}">{{ entry.title }}</a></li>{% endfor %}</ol>
+<a href="{% url 'course_module_update' course.pk %}">Редактировать модули</a></aside>
+<section class="panel"><h2>Модуль <span data-current-position="{{ module.pk }}">{{ module.order|add:1 }}</span>. {{ module.title }}</h2>
+<p class="muted">{{ module.description }}</p><form id="order-token" hidden>{% csrf_token %}</form><p role="alert" id="order-error" hidden></p>
+<ol class="sortable" data-order-url="{% url 'content_order' %}">
+{% for content in contents %}{% with item=content.item %}<li draggable="true" data-id="{{ content.pk }}" class="panel">
+<span class="muted" data-position>{{ content.order|add:1 }}</span><h3>{{ item.title|default:"Материал недоступен" }}</h3>
+<div class="actions">{% if item %}<a href="{% url 'module_content_update' module.pk item|model_name content.pk %}">Редактировать</a>{% endif %}
+<form method="post" action="{% url 'module_content_delete' content.pk %}">{% csrf_token %}<button class="danger">Удалить</button></form></div>
+</li>{% endwith %}{% endfor %}</ol>
+{% if not contents %}<p>В модуле пока нет материалов.</p>{% endif %}
+<h3>Добавить материал</h3><div class="actions">{% for kind, label in types %}<a href="{% url 'module_content_create' module.pk kind %}">{{ label }}</a>{% endfor %}</div></section></div>{% endblock %}
+{% block scripts %}<script src="{% static 'js/order.js' %}" defer></script>{% endblock %}

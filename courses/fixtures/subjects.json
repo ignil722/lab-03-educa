@@ -1,0 +1,26 @@
+[
+  {
+    "model": "courses.subject",
+    "pk": 1,
+    "fields": {
+      "title": "Протоколы и интерфейсы информационных систем",
+      "slug": "protocols"
+    }
+  },
+  {
+    "model": "courses.subject",
+    "pk": 2,
+    "fields": {
+      "title": "Информационная безопасность",
+      "slug": "security"
+    }
+  },
+  {
+    "model": "courses.subject",
+    "pk": 3,
+    "fields": {
+      "title": "Цифровая обработка информации",
+      "slug": "digital-processing"
+    }
+  }
+]

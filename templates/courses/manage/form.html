@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>{% if object %}Редактирование курса{% else %}Создание курса{% endif %}</h1>
+<section class="panel form-width"><form method="post">{% csrf_token %}{{ form.as_p }}
+<div class="actions"><button>Сохранить курс</button><a href="{% url 'manage_course_list' %}">Отмена</a></div>
+</form></section>{% endblock %}

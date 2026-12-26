@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Каталог курсов · Educa{% endblock %}
+{% block content %}<h1>Каталог курсов</h1><p class="muted">Выберите дисциплину и начните обучение</p>
+<div class="split"><aside class="panel"><h2>Дисциплины</h2><ul class="side-list">
+<li{% if not subject %} class="selected"{% endif %}><a href="{% url 'course_list' %}">Все курсы</a></li>
+{% for entry in subjects %}<li{% if entry == subject %} class="selected"{% endif %}>
+<a href="{% url 'course_list_subject' entry.slug %}">{{ entry.title }}</a><br><small>Курсов: {{ entry.course_count }}</small></li>{% endfor %}
+</ul></aside><section aria-label="Курсы">
+{% for course in object_list %}<article class="panel"><span class="badge">{{ course.subject }}</span>
+<h2><a href="{% url 'course_detail' course.slug %}">{{ course.title }}</a></h2><p>{{ course.overview }}</p>
+<p class="muted">Модулей: {{ course.module_count }} · Преподаватель: {{ course.owner.get_full_name|default:course.owner.username }}</p>
+<a class="button" href="{% url 'course_detail' course.slug %}">Подробнее о курсе</a></article>
+{% empty %}<p class="panel">По выбранной дисциплине пока нет курсов.</p>{% endfor %}
+</section></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>{% if item %}Редактирование материала{% else %}Новый материал{% endif %} · {{ kind }}</h1>
+<section class="panel form-width"><p class="muted">{{ module.title }}</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}
+<div class="actions"><button>Сохранить материал</button><a href="{% url 'module_content_list' module.pk %}">Отмена</a></div></form></section>{% endblock %}

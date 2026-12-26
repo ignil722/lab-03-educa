@@ -1,0 +1,9 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Educa{% endblock %}</title><link rel="stylesheet" href="{% static 'css/base.css' %}"></head>
+<body><header><div class="bar"><a class="brand" href="{% url 'home' %}">Educa · Учебный портал</a><nav aria-label="Основная навигация">
+{% block nav %}{% include "nav.html" %}{% endblock %}
+</nav></div></header>
+<main><div class="eyebrow">Протоколы и интерфейсы информационных систем · ЛР {{ lab_number }}</div>
+{% block content %}{% endblock %}</main>
+<footer>Educa · Терехов С. М. · ПИН-122 · 2026</footer>
+{% block scripts %}{% endblock %}</body></html>

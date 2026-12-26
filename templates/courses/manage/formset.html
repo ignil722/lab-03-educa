@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Модули курса «{{ course.title }}»</h1>
+<form method="post" class="form-width">{% csrf_token %}{{ formset.management_form }}{{ formset.non_form_errors }}
+{% for form in formset %}<fieldset class="panel"><legend>{% if form.instance.pk %}{{ form.instance.title }}{% else %}Новый модуль{% endif %}</legend>{{ form.as_p }}</fieldset>{% endfor %}
+<div class="actions"><button>Сохранить модули</button><a href="{% url 'manage_course_list' %}">Отмена</a></div></form>{% endblock %}

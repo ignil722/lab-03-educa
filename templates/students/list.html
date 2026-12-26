@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Моё обучение</h1>
+{% for course in object_list %}<article class="panel"><h2>{{ course.title }}</h2>
+<a class="button" href="{% url 'student_course_detail' course.pk %}">Открыть материалы</a></article>
+{% empty %}<section class="panel"><p>Вы пока не записаны ни на один курс.</p><a class="button" href="{% url 'course_list' %}">Открыть каталог</a></section>{% endfor %}{% endblock %}
